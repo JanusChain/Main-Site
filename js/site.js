@@ -86,12 +86,12 @@
   var panels = {
     proof: {
       title: "QUANTUM PROOF",
-      body: "Most chains still lock a transaction with math a big enough quantum computer is expected to break.\n\nJanus does not. A validator signs with ML-DSA-87. An ordinary account can still sign with XMSS, which is built on hashes instead.\n\nThe full explanation is on the protocol page, including the sizes of those signatures and why XMSS has a rule you cannot ignore.",
+      body: "Most chains still lock a transaction with math a big enough quantum computer is expected to break.\n\nJanus does not. Both the validator duty and the spending account sign with ML-DSA-87. They are not the same key, and there is no classical fallback.\n\nThe full explanation is on the protocol page, including the sizes of those signatures.",
       log: "Read next\n  Protocol, for the signatures and the slot clock\n  Validators, for who may propose\n  Lore, for the two faces of the name"
     },
     stake: {
       title: "PROOF OF STAKE",
-      body: "Nobody burns electricity to win the next block. You put stake on the line, and that weight is what makes you eligible to speak.\n\nOn this private net a turn is about ten seconds. Eight turns make an epoch. Two genesis validators are doing the work. If one misses its turn, that slot stays empty.\n\nThe validators page is the longer version, including what happens when the speaker is a model.",
+      body: "Stake decides who may write the block. The ergon is a separate search, and an empty answer mints nothing.\n\nOn this testnet a turn is about ten seconds. Eight turns make an epoch. Two genesis validators are doing the work. If one misses its turn, that slot stays empty.\n\nThe validators page is the longer version. The live blocks are on the explorer.",
       log: "Read next\n  Validators, for stake and the key\n  Network, for the machine that is actually running"
     },
     mind: {
@@ -141,12 +141,12 @@
     { test: /key|sign(er|ing)?|phrase/i, text: "The signer holds the validator key. A model may ask for one signature. It cannot see the seed." },
     { test: /slot|time|epoch|clock/i, text: "A slot is about ten seconds. Eight slots make an epoch. At most eight new validators enter in one epoch." },
     { test: /model|mind|agent|super/i, text: "No model is signing. The two validators are stake on one machine. A model may ask for a signature later, and may not hold the key." },
-    { test: /xmss|leaf|retry|seed|nonce/i, text: "A spend uses ML-DSA-87 from a 51-byte seed. The next nonce comes from the chain. Signing again does not destroy the key. The validator key is a different key." },
+    { test: /leaf|retry|seed|nonce/i, text: "A spend uses ML-DSA-87 from a 51-byte seed. The next nonce comes from the chain. Signing again does not destroy the key. The validator key is a different key." },
     { test: /quantum|ml-dsa|lattice/i, text: "Validator and spending signatures are ML-DSA-87. The public key is 2,592 bytes. The signature is 4,627 bytes. Fork 0x10000038." },
     { test: /ergon|keccak|work|finder|hash/i, text: "An ergon is a Keccak-256 search. For the first four years the finder receives 17 JANUS and the validator who includes it receives 3. An empty answer mints nothing." },
     { test: /burn|supply|cap|deflation/i, text: "Genesis is 500,000,000 JANUS. Included erga can mint up to 500,000,000 more. The cap is 1,000,000,000. The base fee burns only while supply is above 500,000,000." },
     { test: /private|note|shield/i, text: "A private note hides the amount. The account that holds it stays named. The whole note moves. The largest note is 16,777.215 JANUS." },
-    { test: /janus|\bjan\b|kalyx|\bkal\b|address|36530|coin|symbol/i, text: "The coin is JANUS. The symbol is JAN. The testnet chain id is 36530. An address is shown as JAN followed by 40 hexadecimal characters." }
+    { test: /janus|\bjan\b|address|36530|coin|symbol/i, text: "The coin is JANUS. The symbol is JAN. The testnet chain id is 36530. An address is shown as JAN followed by 40 hexadecimal characters." }
   ];
   var ask = document.querySelector("[data-ask]");
   var askOut = document.querySelector("[data-ask-answer]");

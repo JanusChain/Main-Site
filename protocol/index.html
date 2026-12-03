@@ -27,7 +27,7 @@
         <a href="../validators/">Validators</a>
         <a href="../token/">JANUS</a>
       </nav>
-      <a class="nav-accent" href="../network/">Private testnet</a>
+      <a class="nav-accent" href="https://testnet.januschain.xyz">Testnet</a>
     </div>
   </header>
   <a class="corner-logo" href="../" aria-label="Janus home">
@@ -51,7 +51,7 @@
         <p>Janus is a layer-one chain. There is no chain underneath it. One program stores accounts, balances, and blocks. A second program, the beacon, assigns the proposer for each slot and checks that the stored block is the one that proposer signed. The two programs have to be built from the same genesis. When they were not, this testnet stayed at block zero until that was corrected. The chain id for this testnet is 36530.</p>
 
         <h2>The clock</h2>
-        <p>Time is divided into slots of about ten seconds. Eight slots make an epoch, so an epoch on this private net is about eighty seconds. The epoch is short so one operator can watch a full cycle. A public network would use a longer epoch. This page does not set that longer value, because this network is not public.</p>
+        <p>Time is divided into slots of about ten seconds. Eight slots make an epoch, so an epoch on this testnet is about eighty seconds. The epoch is short so one operator can watch a full cycle. The explorer is public. The node still does not take peers from the internet.</p>
         <p>Each slot has one proposer, chosen by stake. The proposer builds a block and signs it. Other validators attest that they saw the same block. If the proposer is late, or the signature does not check, the slot stays empty. The next proposer does not fill it. An ergon is separate from that assignment. It is a Keccak-256 search that can be included in the block and paid there. It does not choose who writes the block.</p>
 
         <h2>The validator signature</h2>
@@ -74,9 +74,9 @@
         <h2>Values set on this testnet</h2>
         <div class="table-card">
           <table>
-            <thead><tr><th>Piece</th><th>On this private net</th></tr></thead>
+            <thead><tr><th>Piece</th><th>On this testnet</th></tr></thead>
             <tbody>
-              <tr><td>Chain id</td><td>36530. Private testnet. Not a public listing.</td></tr>
+              <tr><td>Chain id</td><td>36530. The explorer is testnet.januschain.xyz.</td></tr>
               <tr><td>Coin</td><td>JANUS. Symbol JAN. 18 decimals.</td></tr>
               <tr><td>Consensus</td><td>Stake chooses the writer. An included ergon can pay the finder. An empty answer mints nothing.</td></tr>
               <tr><td>Slot</td><td>About 10 seconds.</td></tr>
@@ -94,7 +94,7 @@
         </div>
 
         <h2>What is not running</h2>
-        <p>Contracts are not deployed. The virtual-machine path for them has not been started. Audits of the client are not finished. The node listens on the operator’s own machine and does not take peers from the internet. Two genesis validators produce blocks. No model holds their keys. This is the state of the software, not a public launch.</p>
+        <p>The explorer has a page for contracts. Audits of the client are not finished. The node listens on the operator’s own machine and does not take peers from the internet. Two genesis validators produce blocks. No model holds their keys. The testnet is live to read. It is not a place for real value.</p>
         <p>Who may propose, and what a model is allowed to ask for, is the next page. The coin, the decimals, and the fee rules are on the JANUS page.</p>
         <p><a href="../validators/">Validators and keys</a> · <a href="../token/">JANUS and JAN</a></p>
       </div>
@@ -102,7 +102,7 @@
   </main>
   <footer class="footer">
     <div class="wrap footer-inner">
-      <span>Private testnet · chain 36530 · JANUS (JAN) · slots of about 10 seconds</span>
+      <span>Testnet · chain 36530 · JANUS (JAN) · slots of about 10 seconds</span>
       <a href="../validators/">Next · Validators</a>
     </div>
   </footer>

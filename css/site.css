@@ -722,6 +722,37 @@ html.has-motion .cta.is-in { opacity: 1; translate: none; }
 .faq-item.is-open .a { animation: faq-in 0.35s ease; }
 @keyframes faq-in { from { opacity: 0; translate: 0 -10px; } to { opacity: 1; translate: none; } }
 
+.is-desk main { padding-top: 108px; }
+.desk-card {
+  margin-top: 22px;
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.desk-card h2 { margin: 0 0 8px; font-family: var(--display); font-size: 1.4rem; }
+.desk-card label { display: block; margin: 14px 0 6px; color: var(--muted); font-size: 0.92rem; }
+.desk-card input, .desk-card textarea {
+  width: 100%;
+  padding: 12px 14px;
+  color: var(--ink);
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font: inherit;
+}
+.desk-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.desk-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.desk-note { margin: 12px 0 0; color: var(--gold); }
+.desk-note.bad { color: var(--rose); }
+.desk-post {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.desk-post h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.desk-post p { margin: 0; white-space: pre-wrap; color: var(--muted); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee-track, .arch-copy .copper,
