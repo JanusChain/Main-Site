@@ -171,6 +171,79 @@
     });
   });
 
+  var hero = document.querySelector("[data-hero-links]");
+  var heroCa = document.querySelector("[data-hero-ca]");
+  var heroSocial = document.querySelector("[data-hero-social]");
+  var heroNames = [
+    ["x", "X"],
+    ["telegram", "Telegram"],
+    ["github", "GitHub"],
+    ["discord", "Discord"],
+    ["youtube", "YouTube"]
+  ];
+
+  function heroHref(name, value) {
+    var text = String(value || "").trim();
+    if (!text) return "";
+    if (/^https?:\/\//i.test(text)) return text;
+    if (text.indexOf("/") >= 0) return "https://" + text.replace(/^\/+/, "");
+    var handle = text.replace(/^@/, "");
+    if (name === "x") return "https://x.com/" + handle;
+    if (name === "telegram") return "https://t.me/" + handle;
+    if (name === "github") return "https://github.com/" + handle;
+    if (name === "youtube") return "https://www.youtube.com/@" + handle;
+    if (name === "discord") return "https://discord.gg/" + handle;
+    return "";
+  }
+
+  function showHeroLinks(links) {
+    if (!hero || !links) return;
+    var any = false;
+    if (heroCa) {
+      var ca = String(links.tokenAddress || "").trim();
+      heroCa.textContent = ca ? "CA " + ca : "";
+      heroCa.hidden = !ca;
+      if (ca) any = true;
+    }
+    if (heroSocial) {
+      heroSocial.replaceChildren();
+      heroNames.forEach(function (pair) {
+        var href = heroHref(pair[0], links[pair[0]]);
+        if (!href) return;
+        var link = document.createElement("a");
+        link.href = href;
+        link.textContent = pair[1];
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        heroSocial.appendChild(link);
+        any = true;
+      });
+    }
+    hero.hidden = !any;
+  }
+
+  function savedHeroLinks() {
+    try {
+      var saved = JSON.parse(localStorage.getItem("janus-site-links") || "{}");
+      return saved && typeof saved === "object" ? saved : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  if (hero) {
+    fetch("/api/links", { headers: { accept: "application/json" } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        var remote = data && data.links ? data.links : null;
+        var hasRemote = remote && Object.keys(remote).some(function (key) { return String(remote[key] || "").trim(); });
+        showHeroLinks(hasRemote ? remote : savedHeroLinks());
+      })
+      .catch(function () {
+        showHeroLinks(savedHeroLinks());
+      });
+  }
+
   document.querySelectorAll("[data-step]").forEach(function (button) {
     button.addEventListener("click", function () {
       var key = button.getAttribute("data-step");

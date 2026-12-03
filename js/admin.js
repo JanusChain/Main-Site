@@ -11,7 +11,9 @@
   var form = document.querySelector("[data-admin-links]");
   var linkNote = document.querySelector("[data-admin-links-note]");
   var found = [];
+  var signer = null;
   var tab = "marketing";
+  var linkFields = ["tokenAddress", "x", "telegram", "github", "discord", "youtube"];
 
   function showLogin(text, bad) {
     if (!loginNote) return;
@@ -47,12 +49,29 @@
     localStorage.setItem(DONE_KEY, JSON.stringify(ids));
   }
 
-  function fillLinks() {
-    if (!form) return;
-    var saved = links();
+  function fillFrom(saved) {
+    if (!form || !saved) return;
     Array.prototype.forEach.call(form.elements, function (field) {
       if (field.name && saved[field.name]) field.value = saved[field.name];
     });
+  }
+
+  function fillLinks() {
+    fillFrom(links());
+    fetch("/api/links", { headers: { accept: "application/json" } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (data && data.links) fillFrom(data.links);
+      })
+      .catch(function () {});
+  }
+
+  function linkMessage(saved) {
+    var lines = ["Publish the Janus site links."];
+    linkFields.forEach(function (key) {
+      lines.push(key + "=" + (saved[key] || ""));
+    });
+    return lines.join("\n");
   }
 
   function remember(detail) {
@@ -103,6 +122,7 @@
           showLogin("This wallet is not the operator.", true);
           return null;
         }
+        signer = provider;
         return provider.request({
           method: "personal_sign",
           params: ["Sign in to the Janus site.", address],
@@ -188,14 +208,50 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var saved = {};
+      linkFields.forEach(function (key) { saved[key] = ""; });
       Array.prototype.forEach.call(form.elements, function (field) {
         if (field.name) saved[field.name] = field.value.trim();
       });
       localStorage.setItem(LINK_KEY, JSON.stringify(saved));
+      if (!signer) {
+        if (linkNote) {
+          linkNote.hidden = false;
+          linkNote.textContent = "Connect the operator wallet, then save again.";
+          linkNote.classList.add("bad");
+        }
+        return;
+      }
+      var message = linkMessage(saved);
       if (linkNote) {
         linkNote.hidden = false;
-        linkNote.textContent = "Saved in this browser.";
+        linkNote.textContent = "Publishing the links.";
+        linkNote.classList.remove("bad");
       }
+      signer.request({ method: "eth_requestAccounts" }).then(function (accounts) {
+        var address = (accounts && accounts[0] ? accounts[0] : "").toLowerCase();
+        return signer.request({ method: "personal_sign", params: [message, address] }).then(function (signature) {
+          return fetch("/api/links", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ address: address, message: message, signature: signature, links: saved }),
+          });
+        });
+      }).then(function (res) { return res.json(); }).then(function (data) {
+        if (!linkNote) return;
+        linkNote.hidden = false;
+        if (data && data.ok) {
+          linkNote.textContent = "Saved. The homepage hero now shows them.";
+          linkNote.classList.remove("bad");
+        } else {
+          linkNote.textContent = (data && data.error) || "The site did not save the links.";
+          linkNote.classList.add("bad");
+        }
+      }).catch(function () {
+        if (!linkNote) return;
+        linkNote.hidden = false;
+        linkNote.textContent = "The site program did not accept the save.";
+        linkNote.classList.add("bad");
+      });
     });
   }
 
