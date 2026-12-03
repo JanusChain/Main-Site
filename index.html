@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Janus testnet — chain 36530</title>
+  <meta name="description" content="Janus is a deflationary proof-of-work and proof-of-stake layer-1 chain, chain id 36530. The coin is JANUS (JAN). Optional privacy is built in. Validator and spending keys are ML-DSA-87.">
+  <meta name="theme-color" content="#08090a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="is-home">
+  <div class="layout-backdrop" data-pin-grid aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="preloader" data-preloader>
+    <p class="preloader-word">janus</p>
+  </div>
+  <header class="topnav" data-nav-pill>
+    <div class="bar">
+      <a class="word" href="index.html" aria-label="Janus home">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#e2b657" stroke-width="1.4"/></svg>
+        janus
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false">Menu</button>
+      <nav class="nav-links" id="site-nav">
+        <a href="#ledger">Protocol</a>
+        <a href="lore.html">Lore</a>
+        <a href="validators.html">Validators</a>
+        <a href="#limits">Security</a>
+      </nav>
+      <a class="copper" href="network.html">Private testnet</a>
+    </div>
+  </header>
+  <a class="corner-logo" href="index.html" aria-label="Janus home">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#e2b657" stroke-width="1.4"/><circle cx="11.2" cy="16" r="1.15" fill="currentColor"/><circle cx="20.8" cy="16" r="1.15" fill="#e2b657"/></svg>
+    <span>Janus</span>
+  </a>
+  <main id="content">
+    <section class="pin-hero" data-pin aria-label="Janus testnet">
+      <div class="pin-stage">
+        <div class="pin-scene" data-pin-scene>
+          <div class="arch">
+            <img src="assets/art/janus-hero.jpg" alt="A blue and gold Roman gateway. A silver young face looks back from the left door. A gold older face looks ahead from the right.">
+            <div class="arch-shade" aria-hidden="true"></div>
+            <div class="arch-light cold" data-pin-light aria-hidden="true"></div>
+            <div class="arch-light warm" data-pin-light aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="arch-copy" data-pin-copy>
+          <p class="kicker">Post Quantum</p>
+          <p class="display">JANUS</p>
+          <p class="tracked wide-track">Proof of Work + Proof of Stake</p>
+          <p class="sub">Janus is a Deflationary Proof of work and proof of stake Layer 1 Post Quantum Chain with Optional Privacy built from the start. Private.</p>
+          <a class="copper" href="protocol.html">Read the protocol</a>
+        </div>
+        <div class="marquee" data-pin-band aria-hidden="true">
+        <div class="marquee-track">
+          <span>Chain 36530</span><span>ML-DSA-87</span><span>Keccak-256</span><span>40,000 JANUS</span><span>17 JANUS</span><span>Fork 0x10000038</span><span>Cap 1,000,000,000</span>
+          <span>Chain 36530</span><span>ML-DSA-87</span><span>Keccak-256</span><span>40,000 JANUS</span><span>17 JANUS</span><span>Fork 0x10000038</span><span>Cap 1,000,000,000</span>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="band" id="ledger">
+      <div class="wide">
+        <div class="band-head">
+          <h2>Stake writes the block. An ergon can pay the finder.</h2>
+          <p>A slot is about 10 seconds. The assigned validator writes that block. A Keccak-256 search, called an ergon, can pay the person who found it when the block includes the answer.</p>
+        </div>
+        <div class="rules">
+          <article class="rule"><em>Proof of stake</em><h3>40,000 JANUS</h3><p>That effective balance is required to enter. The beacon assigns the slot. The assigned validator writes the block.</p></article>
+          <article class="rule"><em>Proof of work</em><h3>Keccak-256</h3><p>For the first four years the finder receives 17 JANUS. The validator who includes the answer receives 3.</p></article>
+          <article class="rule"><em>Private</em><h3>The amount stays off</h3><p>A note hides the amount. The account that holds the note is still named.</p></article>
+          <article class="rule" id="limits"><em>Post-quantum</em><h3>ML-DSA-87</h3><p>A validator key and a spending seed are different keys. Shor’s algorithm does not solve this lattice scheme.</p></article>
+        </div>
+        <p class="proof-note" style="margin-top:18px">Deflationary means the base fee burns only JANUS minted above 500,000,000. Coins that sit still are not burned. The cap is 1,000,000,000 JANUS.</p>
+      </div>
+    </section>
+
+    <section class="band" id="values">
+      <div class="wide">
+        <div class="band-head">
+          <h2>The values this testnet is running.</h2>
+          <p>Chain id 36530. The coin is JANUS, symbol JAN. This table is the record. It is not a live feed from the node.</p>
+        </div>
+        <div class="app">
+          <aside class="side-nav" aria-label="Janus pages">
+            <div class="side-brand"><i>J</i> Janus</div>
+            <a href="index.html">Home</a>
+            <a href="lore.html">The name</a>
+            <span class="side-label">The chain</span>
+            <a class="is-on" href="protocol.html">Protocol</a>
+            <a href="validators.html">Validators</a>
+            <a href="token.html">JANUS</a>
+            <a href="network.html">Network</a>
+            <span class="side-label">Use</span>
+            <a href="#ergon">Ergon</a>
+            <a href="#privacy">Privacy</a>
+            <a href="#wallets">Wallets</a>
+          </aside>
+          <div class="app-main">
+            <div class="app-top">
+              <h3>Chain 36530</h3>
+              <a class="ghost" href="protocol.html">Full protocol</a>
+            </div>
+            <div class="stats">
+              <article><span>Slot</span><strong>~10s</strong><em>Eight slots make an epoch</em></article>
+              <article><span>Entry</span><strong class="hot">40,000</strong><em>JANUS effective balance</em></article>
+              <article><span>Supply cap</span><strong>1,000,000,000</strong><em>JANUS · floor 500,000,000</em></article>
+            </div>
+            <form class="ask" data-ask>
+              <input name="q" aria-label="Ask about Janus" value="What is an ergon?">
+              <button type="submit">Ask</button>
+            </form>
+            <p class="ask-answer" data-ask-answer>An ergon is a Keccak-256 search. For the first four years the finder receives 17 JANUS and the validator who includes it receives 3.</p>
+            <div class="filters" role="group" aria-label="Filter the record">
+              <button type="button" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" data-filter="stake" aria-pressed="false">Stake</button>
+              <button type="button" data-filter="work" aria-pressed="false">Work</button>
+              <button type="button" data-filter="sign" aria-pressed="false">Keys</button>
+              <button type="button" data-filter="limit" aria-pressed="false">Supply</button>
+            </div>
+            <table class="sheet">
+              <thead><tr><th>Piece</th><th>Value</th><th>What it decides</th></tr></thead>
+              <tbody>
+                <tr data-kind="stake"><td>Consensus</td><td>Stake and work</td><td>Stake selects who may write the block. An included ergon can pay the finder.</td></tr>
+                <tr data-kind="work"><td>Ergon</td><td>Keccak-256</td><td>First four years: 17 JANUS to the finder, 3 to the validator. An empty answer mints nothing.</td></tr>
+                <tr data-kind="stake"><td>Chain id</td><td>36530</td><td>This testnet only.</td></tr>
+                <tr data-kind="sign"><td>Fork</td><td>0x10000038</td><td>Validator signatures are checked against this fork. A signature for another fork is rejected.</td></tr>
+                <tr data-kind="stake"><td>Slot / epoch</td><td>~10s / 8 slots</td><td>One turn. Then a round that admits at most eight new validators.</td></tr>
+                <tr data-kind="stake"><td>Entry / ejection</td><td>40,000 / 20,000</td><td>JANUS required to join, and the balance that can remove a validator.</td></tr>
+                <tr data-kind="sign"><td>Validator signature</td><td>ML-DSA-87</td><td>Public key 2,592 bytes. Signature 4,627 bytes. FIPS 204.</td></tr>
+                <tr data-kind="sign"><td>Account signature</td><td>ML-DSA-87</td><td>51-byte seed. Nonce from the chain. Address is JAN plus 40 hex. Not the validator key.</td></tr>
+                <tr data-kind="limit"><td>Transactions</td><td>Type 0x2</td><td>The only transaction type. Creation leaves the recipient empty.</td></tr>
+                <tr data-kind="limit"><td>Private notes</td><td>Same JANUS</td><td>Shielding shows the account and the amount. A later payment hides the amount. The holding account stays named.</td></tr>
+                <tr data-kind="limit"><td>Gas limit</td><td>30,000,000</td><td>The cap on gas in one block.</td></tr>
+                <tr data-kind="limit"><td>Fees</td><td>Base fee can burn</td><td>Starts at 1 gwei. The tip goes to the proposer. Held coins are not burned.</td></tr>
+                <tr data-kind="work"><td>Supply</td><td>Cap 1,000,000,000</td><td>500,000,000 at genesis. Up to 500,000,000 more, only from included erga. Burn stops at 500,000,000.</td></tr>
+                <tr data-kind="limit"><td>Faucet</td><td>10 JANUS</td><td>Once per address per day. Test coins, not a validator deposit.</td></tr>
+                <tr data-kind="sign"><td>A model signing</td><td>Not on this testnet</td><td>A model may draft. The ML-DSA-87 key stays in the signer. The two genesis validators are ordinary stake.</td></tr>
+              </tbody>
+            </table>
+            <div class="app-foot"><span>JANUS (JAN) · chain 36530</span><span>Picture of the rules, not a live feed</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="signatures">
+      <div class="wide">
+        <div class="band-head">
+          <h2>The usual lock is the one Shor’s algorithm solves.</h2>
+          <p>Most chains sign with elliptic curves. Shor’s algorithm is built for that math, and for factoring. It does not guess harder. It solves the problem.</p>
+        </div>
+        <div class="split">
+          <section class="pane">
+            <h3>What Janus uses</h3>
+            <p>Janus does not use that lock. A validator duty is ML-DSA-87, the FIPS 204 parameter set, a lattice signature. A spending account signs with the same scheme, from a 51-byte seed. That seed is not the validator key. There is no classical key beside the validator key as a fallback, and a spend does not use a one-time leaf.</p>
+          </section>
+          <section class="pane">
+            <h3>The sizes</h3>
+            <ul>
+              <li>Validator public key: 2,592 bytes. Signature: 4,627 bytes.</li>
+              <li>Fork 0x10000038. A signature for another fork is rejected.</li>
+              <li>Spending seed: 51 bytes. The next nonce comes from the chain.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="wallets">
+      <div class="wide">
+        <div class="band-head">
+          <h2>Two wallets. One kind of key.</h2>
+          <p>Both hold a spending account for chain 36530. The seed is 51 bytes. The signature is ML-DSA-87. Neither wallet holds a validator key.</p>
+        </div>
+        <div class="rules">
+          <article class="rule"><em>01</em><h3>Browser extension</h3><p>Version 0.4.4. It sends on this testnet and keeps the seed on your machine.</p></article>
+          <article class="rule"><em>02</em><h3>Android</h3><p>Version 1.0.1. A store page is not published here. The docs say what the app does and what it refuses.</p></article>
+          <article class="rule"><em>03</em><h3>Page wallet</h3><p>The explorer dashboard opens a spending account in the tab. The seed stays in that tab until you save the file.</p></article>
+        </div>
+        <p class="proof-note">The wallet page covers the seed, the passphrase file, and why a spend does not use a one-time leaf. <a href="token.html">Accounts, the seed, and JAN</a>.</p>
+      </div>
+    </section>
+
+    <section class="band" id="stake">
+      <div class="wide pay">
+        <figure class="pay-card">
+          <img src="assets/art/janus-validators.jpg" alt="An armored figure stands outside a doorway. Inside, a marble figure keeps a large silver key.">
+          <dl>
+            <dt>Entry</dt><dd>40,000 JANUS effective balance.</dd>
+            <dt>Ejection</dt><dd>20,000 JANUS.</dd>
+            <dt>Epoch</dt><dd>8 slots. At most 8 new validators.</dd>
+          </dl>
+        </figure>
+        <div>
+          <h2>Stake chooses the proposer.</h2>
+          <p class="lede">A validator needs 40,000 JANUS of effective balance to enter. The beacon assigns slots from that stake. A slot is about 10 seconds. Eight slots make an epoch.</p>
+          <p class="lede" style="margin-top:12px">If the assigned validator does not propose, the slot stays empty. The next proposer does not go back and fill it. At 20,000 JANUS the validator can be ejected. At most eight new validators enter in one epoch.</p>
+          <p><a class="copper" href="validators.html">Validators and the signer</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="ergon">
+      <div class="wide">
+        <div class="band-head">
+          <h2>The finder is paid in the block.</h2>
+          <p>An ergon is a Keccak-256 hash search. The hash covers the chain id, the slot, the parent block, the payout address, and a nonce. The address is inside the hash, so it cannot be changed after the answer is found.</p>
+        </div>
+        <div class="split">
+          <section class="pane">
+            <h3>The payment</h3>
+            <ul>
+              <li>A guess does not sign a transaction, and it does not use a validator key.</li>
+              <li>One answer can be included in the block being written.</li>
+              <li>For the first four years the finder receives 17 JANUS and the validator who includes it receives 3.</li>
+              <li>A block with no answer mints nothing. A missed slot mints nothing. The same answer cannot be paid twice.</li>
+              <li>The block number is the record. It is not a signed transfer, so it does not appear in the transaction list.</li>
+            </ul>
+          </section>
+          <section class="pane">
+            <h3>Where the search runs</h3>
+            <p>A phone and a desktop can search from the Ergon page. That page uses one processor core, so a phone is slower. The command-line program uses the other cores of the computer. Janus does not ship a graphics-card miner. A graphics card does not run the page.</p>
+            <ul>
+              <li>Algorithm: Keccak-256. Difficulty starts at 262,144.</li>
+              <li>Chain 36530.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="supply">
+      <div class="wide pay">
+        <figure class="pay-card">
+          <img src="assets/art/janus-token.jpg" alt="A silver coin with a gold rim, two faces in relief, between blue columns.">
+          <dl>
+            <dt>Burned</dt><dd>Base fee times gas used, and only above the floor.</dd>
+            <dt>Floor</dt><dd>Burn stops at 500,000,000 JANUS. The tip stays.</dd>
+            <dt>Cap</dt><dd>1,000,000,000 JANUS. Then issuance stops.</dd>
+          </dl>
+        </figure>
+        <div>
+          <h2>The burn does not empty the supply.</h2>
+          <p class="lede">Genesis starts with 500,000,000 JANUS. Up to 500,000,000 more can be created, and only when a block includes an ergon. The ceiling is 1,000,000,000. After that, no more coins are created. The base fee can burn supply back down to 500,000,000, and then it stops.</p>
+          <p class="lede" style="margin-top:12px">Each transaction has a base fee. Gas used, times that base fee, can be burned only while counted supply is above 500,000,000. Otherwise that amount returns to the sender. The tip is paid to the validator and stays in circulation. A plain transfer at the starting base fee of 1 gwei is 0.000021 JANUS. Until an ergon mints coins above the floor, that amount comes back.</p>
+          <p class="lede" style="margin-top:12px">Coins that are held and never spent stay in existence. There is no schedule that keeps burning until the supply is zero. While erga are still being paid, new coins usually outrun the burn.</p>
+          <p><a class="copper" href="token.html">Fees, the prize, and the burn</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="keys">
+      <div class="wide">
+        <div class="band-head">
+          <h2>Two keys. They are not the same key.</h2>
+          <p>The browser wallet is a spending account. The validator key stays in a signer. The address you see is JAN plus 40 hex characters, a 20-byte account.</p>
+        </div>
+        <div class="rules">
+          <article class="rule"><em>Spend</em><h3>51-byte seed</h3><p>ML-DSA-87. Shown as 0x and 102 hex characters, or as 36 words. Either one opens the account. A wallet created earlier still opens from its seed. The next nonce comes from the chain. Signing again does not destroy the key. The seed stays in the tab.</p></article>
+          <article class="rule"><em>Propose</em><h3>A different key</h3><p>Also ML-DSA-87, and it is not this seed. It does not live in the browser. It stays in a signer on a machine the operator runs.</p></article>
+          <article class="rule"><em>Nonce</em><h3>Counted by the chain</h3><p>The chain counts sends. There is no one-time leaf. The wallet spends. The signer proposes.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="privacy">
+      <div class="wide">
+        <div class="band-head">
+          <h2>The same coin. A second balance.</h2>
+          <p>A public send names the account and the amount. A private note is a separate balance of the same JANUS. Shielding is the last public view of those coins.</p>
+        </div>
+        <div class="split">
+          <section class="pane">
+            <h3>What stays visible</h3>
+            <p>Shielding shows the account and the amount on the explorer. A later payment does not show the amount. The account that holds the note is still named. That is what stops someone else from taking the coins.</p>
+          </section>
+          <section class="pane">
+            <h3>The limits</h3>
+            <ul>
+              <li>The whole note moves. It does not split.</li>
+              <li>Lose the note and the coins cannot come back.</li>
+              <li>Steps of 0.001 JANUS. Largest note 16,777.215 JANUS.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="model">
+      <div class="wide">
+        <div class="band-head">
+          <h2>A model may draft. It does not hold the key.</h2>
+          <p>No agent fleet is running on this testnet. The two genesis validators are ordinary stake. No model is signing them.</p>
+        </div>
+        <div class="rules">
+          <article class="rule"><em>Allowed</em><h3>Draft</h3><p>Read the chain. Draft a block. Ask the signer. The signer holds the ML-DSA-87 key and can refuse.</p></article>
+          <article class="rule"><em>Refused</em><h3>The key stays put</h3><p>Export the key. Read the seed. Sign a second block at the same slot. The seed, the passphrase, and the signing key stay with the signer.</p></article>
+          <article class="rule"><em>Today</em><h3>Two validators</h3><p>Ordinary stake. No model. This is a written standard for a later setup, not a fleet that is online.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="contracts">
+      <div class="wide code-grid">
+        <div>
+          <h2>You write Solidity. The chain runs bytecode.</h2>
+          <p class="lede">The testnet wallet has a Write page. Solidity 0.8.26 compiles in the browser. The source stays in the tab. The compiler targets London. One file. Import lines are refused.</p>
+          <p class="lede" style="margin-top:12px">A successful compile gives creation bytecode. Publish sends a type 0x2 transaction with no recipient. If the constructor takes arguments, this page does not fill the form. The person check still runs before the signature. A read does not spend a signature. A send does.</p>
+        </div>
+        <div class="codebox">
+          <header><span>Compile and publish</span></header>
+          <pre>Solidity 0.8.26
+London
+One file. Imports refused.
+Type 0x2. No recipient.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="steps">
+      <div class="wide">
+        <div class="band-head">
+          <h2>How a block is produced.</h2>
+          <p>About ten seconds. Then the next slot starts, or that slot stays empty.</p>
+        </div>
+        <div class="step-tabs">
+          <button type="button" data-step="open" aria-pressed="true"><b>01</b><span>A slot opens. The beacon already knows which validator public key is assigned.</span></button>
+          <button type="button" data-step="build" aria-pressed="false"><b>02</b><span>The proposer builds the block. Transactions are type 0x2. Gas limit 30,000,000.</span></button>
+          <button type="button" data-step="sign" aria-pressed="false"><b>03</b><span>ML-DSA-87 signs the duty. The signature is 4,627 bytes, for fork 0x10000038.</span></button>
+          <button type="button" data-step="pay" aria-pressed="false"><b>04</b><span>A missed slot stays empty. An included ergon pays the finder and the validator.</span></button>
+        </div>
+        <div class="split" data-step-panel="open">
+          <section class="pane"><h3>The assignment</h3><p>The assignment comes from stake. A model may not change who the beacon selected.</p></section>
+          <section class="pane"><h3>The clock</h3><p>A slot is about 10 seconds. Eight slots make an epoch. At most eight new validators enter in one epoch.</p></section>
+        </div>
+        <div class="split" data-step-panel="build" hidden>
+          <section class="pane"><h3>The block</h3><p>Transactions are type 0x2. The block gas limit is 30,000,000. A model may draft this. Drafting is not signing.</p></section>
+          <section class="pane"><h3>The ergon</h3><p>The proposer may include one Keccak-256 answer. The payout address was already inside the hash.</p></section>
+        </div>
+        <div class="split" data-step-panel="sign" hidden>
+          <section class="pane"><h3>The duty</h3><p>ML-DSA-87 signs the duty. The signature is 4,627 bytes. The fork is 0x10000038. A wrong signature means the block is rejected.</p></section>
+          <section class="pane"><h3>The key</h3><p>This is the validator key, in the signer. It is not the 51-byte spending seed in the wallet.</p></section>
+        </div>
+        <div class="split" data-step-panel="pay" hidden>
+          <section class="pane"><h3>If the slot is missed</h3><p>The slot stays empty. There is no block for an empty slot. The next proposer does not fill it. Nothing new is minted.</p></section>
+          <section class="pane"><h3>If the block is signed</h3><p>If the block includes an ergon, the finder and the validator are paid in that block. If it does not, nothing new is minted. The base fee can burn. The tip goes to the validator who proposed.</p></section>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="doors">
+      <div class="wide">
+        <div class="band-head">
+          <h2>Four jobs. Each one does one thing.</h2>
+          <p>Read the chain, spend, search, or validate. The node’s RPC, engine, and beacon stay on the machine that runs the node.</p>
+        </div>
+        <div class="rules">
+          <article class="rule"><em>01</em><h3>Read the chain</h3><p>The explorer shows blocks, accounts, and validators. An ergon payment is a row on the block, not a signed transfer.</p></article>
+          <article class="rule"><em>02</em><h3>Spend and publish</h3><p>The wallet creates a spending account in the browser. The seed stays in the tab. From that account you can send JANUS in public, move a private note, compile a contract, and publish bytecode.</p></article>
+          <article class="rule"><em>03</em><h3>Search an ergon</h3><p>A phone or a desktop can search from the Ergon page, one processor core. The command-line program uses the other cores. Janus does not ship a graphics-card miner. The person check runs once, and one address has 6 hours in a UTC day.</p></article>
+          <article class="rule"><em>04</em><h3>Validate</h3><p>A validator runs its own node, creates an ML-DSA-87 key, and deposits 40,000 JANUS. A model may draft. That key does not go in the browser wallet. Including an ergon is how that validator is paid.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="questions">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Questions</h2>
+          <p>The short form of the same rules. The linked pages carry the rest.</p>
+        </div>
+        <div class="faq">
+          <article class="faq-item" data-faq><button type="button" aria-expanded="false">What is the coin, and what is the chain id?</button><div class="a">The coin is JANUS. The symbol is JAN. The testnet chain id is 36530. An address is JAN followed by 40 hexadecimal characters. The account is 20 bytes. The prefix is not part of those 20 bytes.</div></article>
+          <article class="faq-item" data-faq><button type="button" aria-expanded="false">What is an ergon?</button><div class="a">A Keccak-256 search. The hash covers the chain id, the slot, the parent block, the payout address, and a nonce. For the first four years the finder receives 17 JANUS and the including validator receives 3. Difficulty starts at 262,144. An empty answer mints nothing. Janus does not ship a graphics-card miner.</div></article>
+          <article class="faq-item" data-faq><button type="button" aria-expanded="false">When does the base fee burn?</button><div class="a">Only while counted supply is above 500,000,000 JANUS. Otherwise that amount returns to the sender. The tip stays with the proposer. Held coins are not burned. The cap is 1,000,000,000. New coins after genesis come only from included erga.</div></article>
+          <article class="faq-item" data-faq><button type="button" aria-expanded="false">Are the spending key and the validator key the same?</button><div class="a">No. Both are ML-DSA-87. The spending seed is 51 bytes and lives in the wallet. The validator key stays in a signer. A spend uses the chain’s nonce. It does not use a one-time leaf, and signing again does not destroy the key.</div></article>
+          <article class="faq-item" data-faq><button type="button" aria-expanded="false">What does a private note hide?</button><div class="a">The amount on a later payment. Shielding still shows the account and the amount. The account that holds the note stays named. The whole note moves. Steps are 0.001 JANUS. The largest note is 16,777.215 JANUS. Lose the note and the coins cannot come back.</div></article>
+          <article class="faq-item" data-faq><button type="button" aria-expanded="false">Is a model already signing blocks?</button><div class="a">No. The two genesis validators are ordinary stake. A model may draft a proposal and ask the signer. The signer can refuse. No fleet is running.</div></article>
+          <article class="faq-item" data-faq><button type="button" aria-expanded="false">Should I put real value on this testnet?</button><div class="a">No. The coins are for trying the network. Do not put value here that you cannot lose. Client audits are not finished. The faucet pays 10 JANUS once per address per day. That is not a validator deposit.</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wide">
+        <div class="cta">
+          <img src="assets/art/janus-network.jpg" alt="">
+          <div>
+            <h2>The testnet is producing blocks.</h2>
+            <p>Read how a turn is assigned, how the burn and the cap work, or what the private machine is. The public name, once the chain software and the explorer use it, will be januschain.xyz. That name does not serve this site yet.</p>
+            <div class="actions">
+              <a class="copper" href="protocol.html">Read the protocol</a>
+              <a class="ghost" href="token.html">JANUS and the cap</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Janus testnet · chain 36530 · JANUS (JAN) · do not put real value on it</span>
+      <a href="network.html">The machine</a>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>

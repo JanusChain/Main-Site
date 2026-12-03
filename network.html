@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Network — Janus testnet</title>
+  <meta name="description" content="The Janus testnet is one private machine, chain id 36530. The coin is JANUS (JAN). The website is not connected to the node. RPC is 127.0.0.1:8545.">
+  <meta name="theme-color" content="#08090a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <div class="nav-pill" data-nav-pill>
+      <a class="brand" href="index.html" aria-label="Janus home">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#c4a15a" stroke-width="1.4"/><circle cx="11.2" cy="16" r="1.15" fill="currentColor"/><circle cx="20.8" cy="16" r="1.15" fill="#c4a15a"/></svg>
+        JANUS
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false">Menu</button>
+      <nav class="nav-links">
+        <a href="lore.html">Lore</a>
+        <a href="protocol.html">Protocol</a>
+        <a href="validators.html">Validators</a>
+        <a href="token.html">JANUS</a>
+      </nav>
+      <a class="nav-accent" href="network.html" aria-current="page">Private testnet</a>
+    </div>
+  </header>
+  <a class="corner-logo" href="index.html" aria-label="Janus home">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#e2b657" stroke-width="1.4"/><circle cx="11.2" cy="16" r="1.15" fill="currentColor"/><circle cx="20.8" cy="16" r="1.15" fill="#e2b657"/></svg>
+    <span>Janus</span>
+  </a>
+  <main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">Janus</a> / Network</p>
+        <p class="badge"><i></i> Chain 36530 · one local node</p>
+        <h1>One machine.<br><span class="grad">Chain id 36530.</span></h1>
+        <p class="lede">This website is not connected to the node. If you are reading this in a browser on another computer, you are reading a description, not a live ledger.</p>
+        <figure class="plate plate-page">
+          <img src="assets/art/janus-network.jpg" alt="A small temple alone on open ground, with one lamp lit in the doorway.">
+        </figure>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap essay">
+        <p>The private testnet is one computer. Three processes run on it. The execution client stores accounts and JANUS balances. The beacon runs proof of stake. The validator signs for the two genesis keys. On 19 October 2026 that machine had saved block 50. The status call returned <span class="mono">0x32</span>, which is hexadecimal for 50. That figure is a record of that date. It is not the block height now.</p>
+        <p>The RPC address is <span class="mono">http://127.0.0.1:8545</span>. The host <span class="mono">127.0.0.1</span> means this computer and no other. The port is not published to the internet. The chain id is 36530, a private number chosen so this net is not mistaken for a public network. A slot is about 10 seconds. An epoch is 8 slots. The coin is JANUS, symbol JAN.</p>
+
+        <h2>What an address looks like</h2>
+        <p>An account is shown as <span class="mono">JAN</span> and then forty hexadecimal characters. Under the prefix, the chain stores 20 bytes. The prefix does not make the address space smaller, and it is not part of the 20 bytes. The same 20 bytes can be written without the letters. Software on this chain should expect the JAN form.</p>
+        <p>A wallet built for another chain expects <span class="mono">0x</span> and a signature scheme this chain does not use. Similar length is not compatibility. Accounts are created by the client on the node. A wallet for JAN addresses has not shipped.</p>
+
+        <h2>If you operate the machine</h2>
+        <p>Log in as the account already on that machine and open the project directory. This asks the node how far it has got:</p>
+        <div class="cmd">
+          <pre data-copy-text>bash scripts/08-status.sh</pre>
+          <button class="copy" type="button" data-copy>Copy</button>
+        </div>
+        <p>A block number other than <span class="mono">0x0</span> means blocks are being saved. <span class="mono">bash scripts/09-stop-node.sh</span> stops the three processes and leaves the chain data in place. You do not need to paste a seed, a recovery phrase, or a password into a chat to confirm any of this. A block number is enough.</p>
+        <p>If the machine is off past the time genesis was supposed to start, the beacon waits on slots that were never produced and the chain does not advance. <span class="mono">bash scripts/10-refresh-genesis-clock.sh</span> moves that private genesis forward in time. It also throws away the blocks already saved. It is an operator tool for a stalled private genesis. It is not a faucet, and it should not be run because this page mentioned the name.</p>
+
+        <h2>What this network is not</h2>
+        <p>It is not a public testnet. It is not an invitation to send JANUS anywhere. Audits of the client are not finished. Contracts are not deployed. The two validators are stake, not models. Do not put real value on it. When the chain software and the explorer use this name, the public site will be januschain.xyz. That name does not serve the network yet. If this site and the node disagree about a saved block, use the node.</p>
+        <p><a href="protocol.html">How a block is produced</a> · <a href="token.html">JANUS and JAN</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Do not put real value on this testnet.</span>
+      <a href="index.html">Back to Janus</a>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The name — Janus testnet</title>
+  <meta name="description" content="Janus is named for the Roman god of gates. The testnet is chain 36530. The coin is JANUS, symbol JAN. Validator signatures are ML-DSA-87.">
+  <meta name="theme-color" content="#08090a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <div class="nav-pill" data-nav-pill>
+      <a class="brand" href="index.html" aria-label="Janus home">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#c4a15a" stroke-width="1.4"/><circle cx="11.2" cy="16" r="1.15" fill="currentColor"/><circle cx="20.8" cy="16" r="1.15" fill="#c4a15a"/></svg>
+        JANUS
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false">Menu</button>
+      <nav class="nav-links">
+        <a href="lore.html" aria-current="page">Lore</a>
+        <a href="protocol.html">Protocol</a>
+        <a href="validators.html">Validators</a>
+        <a href="token.html">JANUS</a>
+      </nav>
+      <a class="nav-accent" href="network.html">Private testnet</a>
+    </div>
+  </header>
+  <a class="corner-logo" href="index.html" aria-label="Janus home">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#e2b657" stroke-width="1.4"/><circle cx="11.2" cy="16" r="1.15" fill="currentColor"/><circle cx="20.8" cy="16" r="1.15" fill="#e2b657"/></svg>
+    <span>Janus</span>
+  </a>
+  <main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">Janus</a> / The name</p>
+        <p class="badge"><i></i> Chain 36530 · coin JANUS</p>
+        <h1>Why the chain<br><span class="grad">is called Janus.</span></h1>
+        <p class="lede">The name is Roman. It is used here because a block sits between a record that is already stored and a record that has not been signed. The protocol itself is chain id 36530, the coin JANUS, and the signatures below.</p>
+        <figure class="plate plate-page">
+          <img src="assets/art/janus-lore.jpg" alt="A silver young bust and a gold older bust share one niche of blue marble.">
+        </figure>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap essay">
+        <p>In the Roman account, Janus keeps the gate. He is drawn with two faces because a doorway faces two ways: the side you are leaving, and the side you are entering. Beginnings were his subject. The month of January still uses the name. This project uses it for a narrower reason. One side is the ledger already stored. The other side is the next block. A signature is what lets a block cross. Stake, in JANUS, decides who may propose it.</p>
+
+        <h2>Why the signatures were chosen</h2>
+        <p>Most account-model chains check a signature with elliptic-curve math. Checking is fast. Forging one with today’s computers is not practical. A large, stable quantum computer running Shor’s algorithm is a different case. That algorithm recovers the private key from the public information. It does not make the search a bit faster. It removes the trapdoor. Signatures that depend on that problem would then be forgeable, including old ones.</p>
+        <p class="aside-note">On this site, “quantum-proof” means the signature schemes are not that elliptic-curve problem. It does not mean an outside audit has certified the client, and it does not mean no future weakness can exist. The client audit is not finished.</p>
+        <p>Validators, the participants who propose and attest, sign with ML-DSA-87. That is the largest parameter set of the lattice scheme NIST published as FIPS 204. The earlier name in the public competition was CRYSTALS-Dilithium. The public key is 2,592 bytes. A signature is 4,627 bytes. Those sizes are from the standard. A transfer on this chain is larger than a transfer signed with a short elliptic-curve signature. That cost is accepted.</p>
+        <p>A spending account signs with the same scheme, ML-DSA-87, from a 51-byte seed. That seed is not the validator key. The next nonce comes from the chain. A spend does not use a one-time leaf, and signing again does not destroy the key.</p>
+
+        <h2>What the name does not decide</h2>
+        <p>The name does not set the chain id, the coin, or the signature rules. Those are set in the software. The testnet chain id is 36530. The coin is JANUS, symbol JAN, with 18 decimals. Genesis assigned 500,000,000 JANUS to one deployer account. Addresses are shown as JAN and 40 hexadecimal characters over a 20-byte account.</p>
+        <p>A model that later drafts proposals is also outside the story. The working rule is on the validators page: the model may read state and request one signature, and the key stays in a separate signer. No model is doing that job on this testnet. The two validators now running are stake on one machine.</p>
+        <p><a href="protocol.html">How a block is produced</a> · <a href="validators.html">Validators and keys</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Janus testnet · chain 36530 · JANUS (JAN)</span>
+      <a href="protocol.html">Next · Protocol</a>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protocol — Janus testnet</title>
+  <meta name="description" content="How the Janus testnet produces a block. Chain id 36530. Stake assigns the writer. An ergon can pay the finder. Validator and spending signatures are ML-DSA-87.">
+  <meta name="theme-color" content="#08090a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <div class="nav-pill" data-nav-pill>
+      <a class="brand" href="index.html" aria-label="Janus home">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#c4a15a" stroke-width="1.4"/><circle cx="11.2" cy="16" r="1.15" fill="currentColor"/><circle cx="20.8" cy="16" r="1.15" fill="#c4a15a"/></svg>
+        JANUS
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false">Menu</button>
+      <nav class="nav-links">
+        <a href="lore.html">Lore</a>
+        <a href="protocol.html" aria-current="page">Protocol</a>
+        <a href="validators.html">Validators</a>
+        <a href="token.html">JANUS</a>
+      </nav>
+      <a class="nav-accent" href="network.html">Private testnet</a>
+    </div>
+  </header>
+  <a class="corner-logo" href="index.html" aria-label="Janus home">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#e2b657" stroke-width="1.4"/><circle cx="11.2" cy="16" r="1.15" fill="currentColor"/><circle cx="20.8" cy="16" r="1.15" fill="#e2b657"/></svg>
+    <span>Janus</span>
+  </a>
+  <main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">Janus</a> / Protocol</p>
+        <p class="badge"><i></i> Chain 36530 · proof of stake</p>
+        <h1>How a block<br><span class="grad">is produced.</span></h1>
+        <p class="lede">The execution layer stores accounts, balances, and transactions. The beacon stores the validator set and assigns the next slot. Stake chooses who may write the block. An ergon, a Keccak-256 search, can pay the finder when that block includes the answer. The duty is signed with ML-DSA-87. The coin is JANUS, symbol JAN. Chain id 36530.</p>
+        <figure class="plate plate-page">
+          <img src="assets/art/janus-protocol.jpg" alt="A long colonnade of white columns with gold capitals, and one empty stone chair at the near end.">
+        </figure>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap essay">
+        <p>Janus is a layer-one chain. There is no chain underneath it. One program stores accounts, balances, and blocks. A second program, the beacon, assigns the proposer for each slot and checks that the stored block is the one that proposer signed. The two programs have to be built from the same genesis. When they were not, this testnet stayed at block zero until that was corrected. The chain id for this testnet is 36530.</p>
+
+        <h2>The clock</h2>
+        <p>Time is divided into slots of about ten seconds. Eight slots make an epoch, so an epoch on this private net is about eighty seconds. The epoch is short so one operator can watch a full cycle. A public network would use a longer epoch. This page does not set that longer value, because this network is not public.</p>
+        <p>Each slot has one proposer, chosen by stake. The proposer builds a block and signs it. Other validators attest that they saw the same block. If the proposer is late, or the signature does not check, the slot stays empty. The next proposer does not fill it. An ergon is separate from that assignment. It is a Keccak-256 search that can be included in the block and paid there. It does not choose who writes the block.</p>
+
+        <h2>The validator signature</h2>
+        <p>Validators sign with ML-DSA-87. That is the Module-Lattice Digital Signature Algorithm at its largest parameter set. NIST published it as FIPS 204. In the competition before the standard, the scheme was called CRYSTALS-Dilithium. The number 87 is the parameter set for the highest security category in that standard. It is not a version number chosen for this project.</p>
+        <p>The sizes in the standard are:</p>
+        <ul>
+          <li>Public key: 2,592 bytes.</li>
+          <li>Signature: 4,627 bytes.</li>
+        </ul>
+        <p>A transfer on this chain is larger than a transfer on a chain with a 64-byte signature. The client is not going to compress that away. Lattice signatures are used because the hard problem under them is not the elliptic-curve problem Shor’s algorithm is written to solve. The standard is published. An outside audit of the client we run is not finished. Those are separate facts.</p>
+
+        <h2>The account signature</h2>
+        <p>A spending account signs with ML-DSA-87, from a 51-byte seed. That seed is not the validator key. The next nonce comes from the chain. Signing again does not destroy the key. There is no classical key beside the validator key as a fallback, and a spend does not use a one-time leaf.</p>
+        <p>The seed can be shown as 0x and 102 hex characters, or as 36 words. Either one opens the account. The address is JAN followed by 40 hex characters. Under that prefix the account is 20 bytes.</p>
+
+        <h2>Accounts, the coin, and the chain id</h2>
+        <p>The chain stores a 20-byte account id. That is 160 bits, and the number of possible accounts is 2¹⁶⁰. The display form is <span class="mono">JAN</span> followed by forty hexadecimal characters. The three letters are a prefix. They are not part of the 20 bytes, and they do not add entropy. The coin those accounts hold is JANUS. The symbol is JAN. One JANUS is 10¹⁸ base units.</p>
+        <p>A program that expects a different address prefix, or a wallet that expects <span class="mono">0x</span> and a different signature scheme, will reject these accounts. No released wallet speaks this format yet.</p>
+
+        <h2>Values set on this testnet</h2>
+        <div class="table-card">
+          <table>
+            <thead><tr><th>Piece</th><th>On this private net</th></tr></thead>
+            <tbody>
+              <tr><td>Chain id</td><td>36530. Private testnet. Not a public listing.</td></tr>
+              <tr><td>Coin</td><td>JANUS. Symbol JAN. 18 decimals.</td></tr>
+              <tr><td>Consensus</td><td>Stake chooses the writer. An included ergon can pay the finder. An empty answer mints nothing.</td></tr>
+              <tr><td>Slot</td><td>About 10 seconds.</td></tr>
+              <tr><td>Epoch</td><td>8 slots, about 80 seconds.</td></tr>
+              <tr><td>Validator signature</td><td>ML-DSA-87, FIPS 204. Public key 2,592 bytes. Signature 4,627 bytes.</td></tr>
+              <tr><td>Account signature</td><td>ML-DSA-87 from a 51-byte seed. Nonce from the chain. Not the validator key.</td></tr>
+              <tr><td>Account id</td><td>20 bytes, shown as JAN plus 40 hex characters.</td></tr>
+              <tr><td>Supply</td><td>500,000,000 JANUS at genesis. Up to 500,000,000 more, only from included erga. Cap 1,000,000,000. Burn stops at 500,000,000.</td></tr>
+              <tr><td>Ergon</td><td>Keccak-256. First four years: 17 JANUS to the finder, 3 to the validator. Difficulty starts at 262,144.</td></tr>
+              <tr><td>Entry / ejection</td><td>40,000 JANUS to enter. 20,000 JANUS can eject. At most 8 new validators per epoch.</td></tr>
+              <tr><td>Fork</td><td>0x10000038. A signature for another fork is rejected.</td></tr>
+              <tr><td>Gas limit</td><td>30,000,000 per block.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>What is not running</h2>
+        <p>Contracts are not deployed. The virtual-machine path for them has not been started. Audits of the client are not finished. The node listens on the operator’s own machine and does not take peers from the internet. Two genesis validators produce blocks. No model holds their keys. This is the state of the software, not a public launch.</p>
+        <p>Who may propose, and what a model is allowed to ask for, is the next page. The coin, the decimals, and the fee rules are on the JANUS page.</p>
+        <p><a href="validators.html">Validators and keys</a> · <a href="token.html">JANUS and JAN</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Private testnet · chain 36530 · JANUS (JAN) · slots of about 10 seconds</span>
+      <a href="validators.html">Next · Validators</a>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>

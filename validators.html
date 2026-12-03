@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Validators — Janus testnet</title>
+  <meta name="description" content="Janus validators are proof of stake on chain 36530. Stake is denominated in JANUS. A model may request a block. The signing key stays with a separate signer.">
+  <meta name="theme-color" content="#08090a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <div class="nav-pill" data-nav-pill>
+      <a class="brand" href="index.html" aria-label="Janus home">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#c4a15a" stroke-width="1.4"/><circle cx="11.2" cy="16" r="1.15" fill="currentColor"/><circle cx="20.8" cy="16" r="1.15" fill="#c4a15a"/></svg>
+        JANUS
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false">Menu</button>
+      <nav class="nav-links">
+        <a href="lore.html">Lore</a>
+        <a href="protocol.html">Protocol</a>
+        <a href="validators.html" aria-current="page">Validators</a>
+        <a href="token.html">JANUS</a>
+      </nav>
+      <a class="nav-accent" href="network.html">Private testnet</a>
+    </div>
+  </header>
+  <a class="corner-logo" href="index.html" aria-label="Janus home">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#e2b657" stroke-width="1.4"/><circle cx="11.2" cy="16" r="1.15" fill="currentColor"/><circle cx="20.8" cy="16" r="1.15" fill="#e2b657"/></svg>
+    <span>Janus</span>
+  </a>
+  <main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">Janus</a> / Validators</p>
+        <p class="badge"><i></i> Proof of stake · chain 36530</p>
+        <h1>Stake proposes.<br><span class="grad">A signer holds the key.</span></h1>
+        <p class="lede">Proof of stake decides who may propose the next block. Stake is denominated in JANUS. A model may prepare a proposal later. It does not hold the key. No model is signing on this testnet.</p>
+        <figure class="plate plate-page">
+          <img src="assets/art/janus-validators.jpg" alt="An armored figure stands outside a doorway. Inside, a marble figure keeps a large silver key.">
+        </figure>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap essay">
+        <h2>Stake</h2>
+        <p>Stake chooses who may write the block. The weight is JANUS in the beacon. The chosen validator proposes. Other validators attest that they saw the same block. Their signatures are ML-DSA-87. A missed slot stays empty. The next proposer does not fill it. An ergon can be included in that block and pay the finder. The search does not replace the stake assignment. Entry is 40,000 JANUS. Ejection can happen at 20,000 JANUS. At most eight new validators enter in one epoch.</p>
+        <p>On this testnet the set is small on purpose. Two genesis validators, both on one machine, both local. Chain id 36530. A public set of stakers starts when the operator decides this private machine is no longer the whole network. This website does not create that set.</p>
+
+        <h2>Why the key is not given to a model</h2>
+        <p>A language model answers the conversation in front of it, including a conversation it did not start. If the seed, the recovery phrase, or the raw private key is in that conversation, or in a file the model can open, the key can leave. That does not require a break-in. It requires a request the model is allowed to carry out, and a tool it is allowed to call.</p>
+        <p>The rule is a separation of programs. The program that drafts a proposal and the program that holds the ML-DSA key are not the same program. The model is a client. It may read chain state through a narrow channel. It may ask the signer to sign one specific proposal. It may not list the keys, export them, or read the seed that created them.</p>
+        <p>The signer can be a hardware device, a process on a machine the model cannot log into, or a two-of-three arrangement where one request is not enough. Keys can be rotated. When the signer signs, a person gets an alert. The signer does not treat a request from the public internet as the operator at the keyboard.</p>
+        <p class="aside-note">This is the standard for a later setup. It is not a description of a model that is online. The two validators producing blocks now are stake. No model is choosing their blocks, and no model has their keys.</p>
+
+        <h2>The boundary</h2>
+        <div class="table-card">
+          <table>
+            <thead><tr><th></th><th>May do</th><th>Must not do</th></tr></thead>
+            <tbody>
+              <tr><td>The model</td><td>Read chain state. Choose what a proposal should contain. Ask the signer to sign that proposal.</td><td>See a seed, a recovery phrase, or a raw private key. Open the signer’s files. Obtain a signature the operator’s policy does not allow.</td></tr>
+              <tr><td>The signer</td><td>Hold the ML-DSA key. Sign what its policy allows. Rotate the key. Send an alert when it signs.</td><td>Treat instructions from the public internet as the operator.</td></tr>
+              <tr><td>The chain</td><td>Check the signature. Weigh the JANUS stake. Accept the block or drop it.</td><td>Accept a block because the request was clearly written. A block that does not verify is unused bytes.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>What an automated proposer is</h2>
+        <p>An automated proposer is a system that can read the chain, prepare a block, and request a signature without a person typing each step. The chain checks the signature and the stake. It does not score the text of the request. The validator, in the protocol, is the key plus the JANUS stake. The model, if one is attached later, is the program that drafts the proposal.</p>
+        <p>That arrangement is specified. It is not a set of models already running. The coin used for stake, and which supply figures are actually in the client, is the next page. The machine the two validators run on is the network page.</p>
+        <p><a href="token.html">JANUS and JAN</a> · <a href="network.html">The machine</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Two genesis validators · ML-DSA-87 · stake in JANUS · no model is signing</span>
+      <a href="token.html">Next · JANUS</a>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+---
+description: Janus main site repo and copy rules
+alwaysApply: true
+---
+
+# Janus main site
+
+The public site for Janus lives in this repository: https://github.com/JanusChain/Main-Site
+
+Push main-site changes here. Do not put this site in https://github.com/flamz321/Kalyx or in the Arcanus repository.
+
+Chain id for the testnet is 36530. The coin is JANUS, symbol JAN. Addresses use the JAN prefix.
+
+Write in plain professional English. Use the facts from the chain, not slogans. Do not mention Arcanus. Do not use the names QRL, theQRL, go-qrl, qrysm, QRVM, Hyperion, Zond, or quanta in public copy.
