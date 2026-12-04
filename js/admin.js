@@ -66,12 +66,31 @@
       .catch(function () {});
   }
 
+  function cleanLink(value) {
+    return String(value || "").replace(/\s+/g, " ").trim();
+  }
+
   function linkMessage(saved) {
     var lines = ["Publish the Janus site links."];
     linkFields.forEach(function (key) {
       lines.push(key + "=" + (saved[key] || ""));
     });
     return lines.join("\n");
+  }
+
+  function utf8Hex(text) {
+    var bytes = new TextEncoder().encode(text);
+    var hex = "0x";
+    for (var i = 0; i < bytes.length; i++) {
+      hex += bytes[i].toString(16).padStart(2, "0");
+    }
+    return hex;
+  }
+
+  function signText(provider, address, message) {
+    return provider.request({ method: "personal_sign", params: [utf8Hex(message), address] }).catch(function () {
+      return provider.request({ method: "personal_sign", params: [message, address] });
+    });
   }
 
   function remember(detail) {
@@ -210,7 +229,7 @@
       var saved = {};
       linkFields.forEach(function (key) { saved[key] = ""; });
       Array.prototype.forEach.call(form.elements, function (field) {
-        if (field.name) saved[field.name] = field.value.trim();
+        if (field.name) saved[field.name] = cleanLink(field.value);
       });
       localStorage.setItem(LINK_KEY, JSON.stringify(saved));
       if (!signer) {
@@ -229,7 +248,7 @@
       }
       signer.request({ method: "eth_requestAccounts" }).then(function (accounts) {
         var address = (accounts && accounts[0] ? accounts[0] : "").toLowerCase();
-        return signer.request({ method: "personal_sign", params: [message, address] }).then(function (signature) {
+        return signText(signer, address, message).then(function (signature) {
           return fetch("/api/links", {
             method: "POST",
             headers: { "content-type": "application/json" },

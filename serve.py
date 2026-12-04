@@ -55,26 +55,66 @@ def write_links(links: dict) -> None:
     LINK_FILE.write_text(json.dumps(links, indent=2) + "\n", encoding="utf-8")
 
 
+def links_from_message(message: str) -> dict | None:
+    lines = message.replace("\r\n", "\n").split("\n")
+    if len(lines) != len(FIELDS) + 1 or lines[0] != "Publish the Janus site links.":
+        return None
+    links = {}
+    for key, line in zip(FIELDS, lines[1:]):
+        prefix = key + "="
+        if not line.startswith(prefix):
+            return None
+        links[key] = line[len(prefix) :]
+    return links
+
+
+def _flip_recovery(signature: bytes) -> bytes:
+    flipped = bytearray(signature)
+    parity = flipped[-1]
+    if parity >= 27:
+        flipped[-1] = 27 + ((parity - 27 + 1) % 2)
+    else:
+        flipped[-1] = (parity + 1) % 2
+    return bytes(flipped)
+
+
+def operator_signed(message: str, signature: bytes) -> bool:
+    plain = message.replace("\r\n", "\n")
+    texts = [message, plain, plain.replace("\n", "\r\n"), "0x" + plain.encode().hex()]
+    seen = []
+    for text in texts:
+        if text in seen:
+            continue
+        seen.append(text)
+        for candidate in (signature, _flip_recovery(signature)):
+            recovered = sign_check.recover_address(text.encode(), candidate)
+            if recovered == sign_check.ADMIN_ADDRESS:
+                return True
+    return False
+
+
 def publish(payload) -> tuple[int, dict]:
     if not isinstance(payload, dict):
         return 400, {"ok": False, "error": "Send the links and the signature."}
-    links = clean_links(payload.get("links"))
     address = payload.get("address")
     signature = payload.get("signature")
     message = payload.get("message")
-    if links is None or not isinstance(address, str) or not isinstance(signature, str) or not isinstance(message, str):
+    if not isinstance(address, str) or not isinstance(signature, str) or not isinstance(message, str):
         return 400, {"ok": False, "error": "Send the links, the wallet, and the signature."}
-    if message != message_for(links):
+    links = links_from_message(message)
+    if links is None:
         return 200, {"ok": False, "error": "Sign the links again."}
     raw = signature[2:] if signature.startswith("0x") else signature
     try:
         sig = bytes.fromhex(raw)
     except ValueError:
         return 200, {"ok": False, "error": "That signature is not hex."}
-    recovered = sign_check.recover_address(message.encode(), sig)
-    if recovered is None or recovered != address.lower() or recovered != sign_check.ADMIN_ADDRESS:
+    if len(sig) != 65 or address.lower() != sign_check.ADMIN_ADDRESS or not operator_signed(message, sig):
         return 200, {"ok": False, "error": "That wallet is not the operator."}
-    write_links(links)
+    try:
+        write_links(links)
+    except OSError:
+        return 200, {"ok": False, "error": "The site could not store the links."}
     return 200, {"ok": True, "links": links}
 
 
@@ -85,6 +125,8 @@ class Handler(SimpleHTTPRequestHandler):
     def end_headers(self):
         if self.path.startswith("/api/links"):
             self.send_header("cache-control", "no-store")
+        else:
+            self.send_header("cache-control", "no-cache")
         super().end_headers()
 
     def do_GET(self):

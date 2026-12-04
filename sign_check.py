@@ -146,7 +146,7 @@ def recover_address(message: bytes, signature: bytes) -> str | None:
     s = int.from_bytes(signature[32:64], "big")
     v = signature[64]
     if v >= 27:
-        v -= 27
+        v = (v - 27) % 2
     if v not in (0, 1) or not (1 <= r < _N) or not (1 <= s < _N):
         return None
     digest = int.from_bytes(personal_hash(message), "big")
