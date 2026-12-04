@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docs — Janus testnet</title>
+  <meta name="description" content="The files for a Janus node on chain 36530. Fork 0x10000038. A validator deposits 40,000 JANUS after the explorer says yes.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Janus">
+  <meta property="og:url" content="https://januschain.xyz/docs/">
+  <meta property="og:title" content="Janus | Deflationary PoW + PoS Layer 1 Post Quantum Chain">
+  <meta property="og:description" content="The files for a Janus node on chain 36530. Fork 0x10000038. A validator deposits 40,000 JANUS after the explorer says yes.">
+  <meta property="og:image" content="https://januschain.xyz/assets/art/janus-hero.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="A blue and gold Roman gateway. A silver young face looks back from the left door. A gold older face looks ahead from the right.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Janus | Deflationary PoW + PoS Layer 1 Post Quantum Chain">
+  <meta name="twitter:description" content="The files for a Janus node on chain 36530. Fork 0x10000038. A validator deposits 40,000 JANUS after the explorer says yes.">
+  <meta name="twitter:image" content="https://januschain.xyz/assets/art/janus-hero.jpg">
+  <meta name="theme-color" content="#08090a">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <div class="nav-pill" data-nav-pill>
+      <a class="brand" href="../" aria-label="Janus home">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#c4a15a" stroke-width="1.4"/><circle cx="11.2" cy="16" r="1.15" fill="currentColor"/><circle cx="20.8" cy="16" r="1.15" fill="#c4a15a"/></svg>
+        JANUS
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false">Menu</button>
+      <nav class="nav-links">
+        <a href="../lore/">Lore</a>
+        <a href="../protocol/">Protocol</a>
+        <a href="../validators/">Validators</a>
+        <a href="../token/">JANUS</a>
+        <a href="../docs/" aria-current="page">Docs</a>
+      </nav>
+      <a class="nav-accent" href="https://testnet.januschain.xyz">Testnet</a>
+    </div>
+  </header>
+  <a class="corner-logo" href="../" aria-label="Janus home">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#e2b657" stroke-width="1.4"/><circle cx="11.2" cy="16" r="1.15" fill="currentColor"/><circle cx="20.8" cy="16" r="1.15" fill="#e2b657"/></svg>
+    <span>Janus</span>
+  </a>
+  <main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="../">Janus</a> / Docs</p>
+        <p class="badge"><i></i> Chain 36530 · fork 0x10000038</p>
+        <h1>Host a node.<br><span class="grad">Then ask to validate.</span></h1>
+        <p class="lede">The node files are in <a href="https://github.com/JanusChain/Chain-and-Explorer">JanusChain/Chain-and-Explorer</a>. Chain id 36530. The coin is JANUS, symbol JAN. An address is JAN and 40 hex characters. The fork is 0x10000038.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap essay">
+        <h2>The files that have to match</h2>
+        <p>Copy <span class="mono">.env.example</span> to <span class="mono">.env</span> and leave the values as they are written. The supply line keeps the name the genesis tool already reads. People see the coin as JANUS.</p>
+        <div class="table-card">
+          <table>
+            <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Chain id</td><td>36530</td></tr>
+              <tr><td>Slot</td><td>10 seconds</td></tr>
+              <tr><td>Epoch</td><td>8 slots</td></tr>
+              <tr><td>Fork</td><td>0x10000038</td></tr>
+              <tr><td>Block gas limit</td><td>30,000,000</td></tr>
+              <tr><td>Genesis validators in that file</td><td>2</td></tr>
+              <tr><td>Entry</td><td>40,000 JANUS effective balance</td></tr>
+              <tr><td>Ejection</td><td>20,000 JANUS</td></tr>
+              <tr><td>New validators in one epoch</td><td>At most 8</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A deposit file signed for another fork is rejected. A client on another chain id is a different chain, even when the coin name looks the same.</p>
+
+        <h2>Where the scripts live</h2>
+        <p>Use the Linux user <span class="mono">janus</span> and the directory <span class="mono">/opt/janus</span>. Leave any older chain directory where it is. The build needs several gigabytes of memory. 16 GB is comfortable. Audits of the client are not finished. Do not put real value on this testnet.</p>
+        <p>Once, as root:</p>
+        <div class="cmd">
+          <pre data-copy-text>git clone https://github.com/JanusChain/Chain-and-Explorer.git /opt/janus
+cd /opt/janus
+bash scripts/00-vps-bootstrap.sh</pre>
+          <button class="copy" type="button" data-copy>Copy</button>
+        </div>
+        <p>Script 00 creates the user <span class="mono">janus</span> and installs the build tools. It does not turn on a firewall. Then leave root:</p>
+        <div class="cmd">
+          <pre data-copy-text>sudo -iu janus
+cd /opt/janus
+bash scripts/01-clone-sources.sh
+bash scripts/02-prepare-secrets.sh
+bash scripts/03c-address-prefix.sh
+bash scripts/03-create-deployer-address.sh
+bash scripts/04-write-genesis-config.sh
+bash scripts/05-generate-genesis.sh
+bash scripts/06-build-clients.sh
+bash scripts/07-start-node.sh
+bash scripts/08-status.sh</pre>
+          <button class="copy" type="button" data-copy>Copy</button>
+        </div>
+        <div class="table-card">
+          <table>
+            <thead><tr><th>Script</th><th>What it writes</th></tr></thead>
+            <tbody>
+              <tr><td>01</td><td>Pinned sources, and <span class="mono">.env</span> from <span class="mono">.env.example</span> when <span class="mono">.env</span> is missing.</td></tr>
+              <tr><td>02</td><td>A 32-word validator phrase and a keystore password, on this machine. The script does not print them.</td></tr>
+              <tr><td>03c</td><td>Account labels become JAN. The 20-byte account stays the same.</td></tr>
+              <tr><td>03</td><td>The execution client, and one setup account under <span class="mono">secrets/deployer</span>. The public address is the only line it records.</td></tr>
+              <tr><td>04</td><td>The genesis config. The fork stays 0x10000038.</td></tr>
+              <tr><td>05</td><td>Genesis. The tool prints the phrase and the password on that screen. Leave the output there.</td></tr>
+              <tr><td>06</td><td>The beacon, the validator program, and <span class="mono">genesis.ssz</span>. It checks the deposit file is signed for 0x10000038.</td></tr>
+              <tr><td>07</td><td>Starts execution, the beacon, and the validator. RPC stays at <span class="mono">http://127.0.0.1:8545</span>. The engine stays on <span class="mono">127.0.0.1:8551</span>. The beacon RPC stays on <span class="mono">127.0.0.1:4000</span>.</td></tr>
+              <tr><td>08</td><td>Whether those three processes are running, and the block number.</td></tr>
+              <tr><td>09</td><td>Stops the three processes. Chain data and keys stay on disk.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A block number other than <span class="mono">0x0</span> means blocks are being saved. Ports 8545, 8551, 4000, and 3500 stay on this machine. The public window for the running testnet is <a href="https://testnet.januschain.xyz">testnet.januschain.xyz</a>.</p>
+        <p>Script 10 is for a brand-new chain that stayed at block zero, and only inside <span class="mono">/opt/janus</span>. It discards the blocks that chain has saved. The public testnet is already producing blocks, so that script is the wrong tool for it.</p>
+
+        <h2>Two keys</h2>
+        <p>A spending account and a validator key are both ML-DSA-87. They are different keys. The spending seed is 51 bytes. The wallet can show it as 0x and 102 hex characters, or as 36 words. That seed spends JANUS. It does not propose a block.</p>
+        <p>The validator phrase from script 02 is 32 words. The public key is 2,592 bytes. A validator signature is 4,627 bytes. The keystore and <span class="mono">output/metadata/keystore_password.txt</span> stay on the machine that signs. The public deposit file is under <span class="mono">output/metadata/validator_keys</span>. Its name starts with <span class="mono">deposit_data-</span>. That file holds the public key, the withdrawal credentials, and the deposit signature. It does not hold the phrase.</p>
+
+        <h2>Ask to validate on the public testnet</h2>
+        <p>Scripts 04 and 05 write the genesis for the machine you are on. The public testnet is the chain the explorer is already reading. A fresh genesis on a second computer is a separate chain with the same chain id, and the explorer will not follow it.</p>
+        <p>The public chain already has two genesis validators. A further seat starts at <a href="https://testnet.januschain.xyz/apply">Apply</a>. The spending address you type there is the JAN account that will pay the stake. It needs 40,020 JANUS: 40,000 for the deposit, and at least 20 left in the wallet. Upload <span class="mono">deposit.json</span>, which is the public <span class="mono">deposit_data-</span> file under a new name. The fork inside it is 0x10000038. Leave the keystore, the password file, the 32-word phrase, and the spending seed off that form.</p>
+        <p>A yes sends nothing. A no sends nothing. After a yes, open the explorer wallet for that spending address and use the Deposit tab. That tab sends 40,000 JANUS with the same public file. The plain Send button is the wrong control. The deposit address is the one the chain config publishes. At most eight new validators enter in one epoch. The public key shows on the explorer's Validators page after the deposit is in a block. The node still has to be running. Apply does not start it.</p>
+        <p>Import that keystore on one machine. A second import can sign the same duty twice. A missed slot stays empty, and an empty slot is the safer result. After a reboot, start the same programs again with script 07. Leave the chain data in place.</p>
+        <p><a href="../protocol/">How a block is produced</a> · <a href="../validators/">The signer</a> · <a href="../network/">The public machine</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Chain 36530 · fork 0x10000038 · do not put real value on this testnet</span>
+      <a href="../">Back to Janus</a>
+    </div>
+  </footer>
+  <script src="../js/site.js"></script>
+</body>
+</html>
